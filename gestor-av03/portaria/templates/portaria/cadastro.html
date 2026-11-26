@@ -1,0 +1,12 @@
+{% extends "portaria/base.html" %}
+{% block conteudo %}
+<h1>{{ titulo }}</h1>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button>Salvar</button></form>
+<h2>Registros</h2>
+<ul>
+{% for registro in registros %}
+<li>{% if rota == "alunos" %}{{ registro.matricula }} · {{ registro.nome }} · {{ registro.ativo|yesno:"Ativo,Inativo" }} · <a href="{% url 'editar_alunos' registro.pk %}">Editar</a>
+{% else %}{{ registro.email }} · {{ registro.get_perfil_display }} · {{ registro.is_active|yesno:"Ativo,Inativo" }} · <a href="{% url 'editar_usuarios' registro.pk %}">Editar</a>{% endif %}</li>
+{% empty %}<li>Nenhum registro.</li>{% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GESTOR</title>
+<style>
+body { font: 1rem system-ui, sans-serif; margin: 2rem auto; max-width: 58rem; padding: 0 1rem; color: #12263a; }
+nav { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; border-bottom: 1px solid #ccd8e1; padding-bottom: 1rem; }
+label { display: block; } input, select, button { font: inherit; padding: .3rem; }
+table { border-collapse: collapse; width: 100%; } th, td { text-align: left; padding: .5rem; border-bottom: 1px solid #ccd8e1; }
+</style>
+<nav>
+<a href="{% url 'inicio' %}">GESTOR</a>
+{% if user.is_authenticated %}
+{% if user.perfil == "administrador" %}
+<a href="{% url 'alunos' %}">Alunos</a>
+<a href="{% url 'usuarios' %}">Usuários</a>
+{% endif %}
+<a href="{% url 'historico' %}">Histórico</a>
+<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>Sair</button></form>
+{% endif %}
+</nav>
+<main>{% block conteudo %}{% endblock %}</main>
+</html>
